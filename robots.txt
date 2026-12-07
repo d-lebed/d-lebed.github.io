@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://d-lebed.github.io/sitemap.xml
+Sitemap: https://d-lebed.github.io/esphome-bdr-ble/sitemap.xml

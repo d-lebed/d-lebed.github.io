@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>d-lebed — Open-Source Smart Home, ESPHome &amp; Home Assistant Projects</title>
+  <meta name="description" content="Open-source ESPHome components and Home Assistant custom integrations by d-lebed: BDR Thermea / De Dietrich BLE (esphome-bdr-ble), Awenta Pro Auros Compit C14 RS-485 recuperators (esphome-awenta-auros), and iConsole+ / ChangYow BLE treadmills (ha-iconsole)." />
+  <meta name="author" content="d-lebed" />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="KbPkbKTcj7fqw2aLWBEtZkyxtMnuW9E6rl7o8Z33SLo" />
+  <link rel="canonical" href="https://d-lebed.github.io/" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://d-lebed.github.io/" />
+  <meta property="og:title" content="d-lebed — Open-Source Smart Home, ESPHome &amp; Home Assistant Projects" />
+  <meta property="og:description" content="Local-first ESPHome and Home Assistant integrations for BDR Thermea BLE boilers &amp; heat pumps, Awenta Pro Auros RS-485 recuperators, and iConsole+ BLE treadmills." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="d-lebed — Smart Home, ESPHome &amp; Home Assistant Projects" />
+  <meta name="twitter:description" content="Local-first open-source ESPHome and Home Assistant projects for heating, ventilation, and fitness hardware." />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "d-lebed — Open-Source Smart Home Projects",
+    "url": "https://d-lebed.github.io/",
+    "description": "Open-source ESPHome external components and Home Assistant custom integrations for local-first hardware control.",
+    "author": {
+      "@type": "Person",
+      "name": "d-lebed",
+      "url": "https://github.com/d-lebed"
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "esphome-bdr-ble",
+          "url": "https://d-lebed.github.io/esphome-bdr-ble/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "esphome-awenta-auros",
+          "url": "https://github.com/d-lebed/esphome-awenta-auros"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ha-iconsole",
+          "url": "https://github.com/d-lebed/ha-iconsole"
+        }
+      ]
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-alt: #263349;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .navbar-brand {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .navbar-brand:hover { text-decoration: none; color: var(--accent); }
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #fff;
+    }
+    .bmc-link {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 6px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .bmc-link:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .bmc-link img {
+      height: 32px;
+      width: auto;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 44px 20px 56px;
+      flex: 1;
+    }
+
+    .hero {
+      max-width: 780px;
+      margin-bottom: 36px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 16px;
+      color: #cbd5e1;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .project-card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      transform: translateY(-2px);
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .project-card h2 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.3;
+    }
+    .project-card h2 a {
+      color: var(--text);
+    }
+    .project-card h2 a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .repo-slug {
+      display: block;
+      margin-top: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.55);
+      color: #cbd5e1;
+    }
+    .tag-esphome {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+    }
+    .tag-ha {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #4ade80;
+    }
+    .tag-proto {
+      background: rgba(168, 85, 247, 0.14);
+      border-color: rgba(168, 85, 247, 0.35);
+      color: #d8b4fe;
+    }
+    .project-desc {
+      margin: 0;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .project-highlights {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .project-highlights strong {
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid rgba(51, 65, 85, 0.65);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .card-actions .btn {
+      font-size: 12.5px;
+      padding: 6px 11px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 10px 14px;
+      }
+      .container {
+        padding: 28px 14px 40px;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" aria-label="Main Navigation">
+    <a class="navbar-brand" href="./">
+      <span>d-lebed</span>
+      <span class="badge">Smart Home · Open Source</span>
+    </a>
+    <div class="nav-actions">
+      <a class="btn" href="https://github.com/d-lebed" target="_blank" rel="noopener">GitHub Profile</a>
+      <a class="bmc-link" href="https://buymeacoffee.com/lebiadz" target="_blank" rel="noopener" title="Buy Me a Coffee">
+        <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" />
+      </a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <h1>Open-Source ESPHome &amp; Home Assistant Projects</h1>
+      <p>
+        Local-first, reverse-engineered hardware integrations for heating, ventilation, and fitness equipment — built for
+        <strong>ESPHome</strong> and <strong>Home Assistant</strong> with zero cloud dependencies.
+      </p>
+    </header>
+
+    <section class="projects-grid" aria-label="Smart Home Projects">
+      <article class="project-card">
+        <div class="card-top">
+          <div>
+            <h2><a href="https://d-lebed.github.io/esphome-bdr-ble/">BDR Thermea / De Dietrich BLE</a></h2>
+            <span class="repo-slug">d-lebed/esphome-bdr-ble</span>
+          </div>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-esphome">ESPHome</span>
+          <span class="tag tag-proto">Bluetooth LE</span>
+          <span class="tag">CANopen / RUB</span>
+        </div>
+        <p class="project-desc">
+          Monitor and control BDR Thermea Group heat pumps and condensing boilers (De Dietrich, Baxi, Remeha, Brötje,
+          Chappée, Oertli) directly over built-in BLE using any ESP32 — no proprietary <code>GTW-08</code> gateway required.
+        </p>
+        <ul class="project-highlights">
+          <li><strong>3,092 OBD datapoints</strong> with compile-time metadata &amp; automatic <code>0x502B</code> discovery</li>
+          <li><strong>28-language documentation</strong> &amp; interactive browser YAML configurator</li>
+          <li>Leaves physical <strong>OpenTherm / R-Bus</strong> terminals completely free</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://d-lebed.github.io/esphome-bdr-ble/">Documentation</a>
+          <a class="btn" href="https://d-lebed.github.io/esphome-bdr-ble/configurator.html">YAML Configurator</a>
+          <a class="btn" href="https://github.com/d-lebed/esphome-bdr-ble" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="card-top">
+          <div>
+            <h2><a href="https://github.com/d-lebed/esphome-awenta-auros" target="_blank" rel="noopener">Awenta Pro Auros / Compit C14</a></h2>
+            <span class="repo-slug">d-lebed/esphome-awenta-auros</span>
+          </div>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-esphome">ESPHome</span>
+          <span class="tag tag-proto">RS-485 / M.Bus</span>
+          <span class="tag">Compit C14</span>
+        </div>
+        <p class="project-desc">
+          Two-way ESPHome component for Awenta Pro Auros heat-recovery ventilation units (recuperators) equipped with the
+          Compit Aero 4A2 controller and NANO COLOR 2 touch panel over the Compit C14 bus.
+        </p>
+        <ul class="project-highlights">
+          <li><strong>Keeps NANO COLOR 2 as Master</strong> using the non-intrusive <code>iNext</code> time slot</li>
+          <li>Native Home Assistant <strong>climate</strong> &amp; smooth <code>0–100%</code> <strong>fan</strong> entities</li>
+          <li>Full telemetry, heat-recovery efficiency, bypass, airing, fireplace &amp; GHE controls</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://github.com/d-lebed/esphome-awenta-auros" target="_blank" rel="noopener">GitHub &amp; Guide</a>
+          <a class="btn" href="https://github.com/d-lebed/esphome-awenta-auros/blob/main/docs/PROTOCOL.md" target="_blank" rel="noopener">C14 Protocol</a>
+          <a class="btn" href="https://github.com/d-lebed/esphome-awenta-auros/blob/main/docs/REGISTERS.md" target="_blank" rel="noopener">Registers</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="card-top">
+          <div>
+            <h2><a href="https://github.com/d-lebed/ha-iconsole" target="_blank" rel="noopener">iConsole+ / ChangYow Treadmills</a></h2>
+            <span class="repo-slug">d-lebed/ha-iconsole</span>
+          </div>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-ha">Home Assistant</span>
+          <span class="tag tag-proto">Bluetooth LE</span>
+          <span class="tag">HACS</span>
+        </div>
+        <p class="project-desc">
+          Standalone Home Assistant custom integration for iConsole+ / ChangYow Bluetooth LE treadmills (Zipro, Toorx,
+          Reebok, DKN, Focus Fitness, JTX, Flow Fitness, Sportop) with zero external PyPI dependencies.
+        </p>
+        <ul class="project-highlights">
+          <li><strong>Auto-discovery</strong> via Home Assistant's built-in Bluetooth stack &amp; ESPHome BLE proxies</li>
+          <li>Live workout telemetry: speed, incline, distance, calories, heart rate, elapsed time</li>
+          <li>Hardware-revision safety allowlist (<code>00.D2</code> verified controls, <code>00.D5</code> read-only)</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://github.com/d-lebed/ha-iconsole" target="_blank" rel="noopener">GitHub &amp; Guide</a>
+          <a class="btn" href="https://github.com/d-lebed/ha-iconsole/blob/main/docs/PROTOCOL.md" target="_blank" rel="noopener">BLE Protocol</a>
+          <a class="btn" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=d-lebed&amp;repository=ha-iconsole&amp;category=integration" target="_blank" rel="noopener">Open in HA</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <strong>d-lebed</strong> · Apache-2.0 Open-Source Smart Home Projects ·
+      <a href="https://github.com/d-lebed" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://d-lebed.github.io/esphome-bdr-ble/">esphome-bdr-ble</a> ·
+      <a href="https://github.com/d-lebed/esphome-awenta-auros" target="_blank" rel="noopener">esphome-awenta-auros</a> ·
+      <a href="https://github.com/d-lebed/ha-iconsole" target="_blank" rel="noopener">ha-iconsole</a>
+    </p>
+  </footer>
+</body>
+</html>
